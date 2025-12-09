@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Rotating Display</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(#ffe6f2, #ffd1e6);
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+    }
+
+    /* Floating background hearts */
+    .hearts-bg span {
+      position: absolute;
+      color: #ff8bb3;
+      font-size: 20px;
+      animation: floatUp 6s infinite ease-in;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* Center Card */
+    .card {
+      width: 330px;
+      height: 420px;
+      background: white;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 25px;
+      text-align: center;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(255, 0, 100, 0.3);
+    }
+
+    /* QR image */
+    .qr-img {
+      width: 230px;
+      height: 230px;
+      border-radius: 18px;
+      animation: spin 3s ease-out;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(-540deg) scale(0); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .title {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #ff4f87;
+    }
+
+    .flowers {
+      margin-top: 15px;
+      font-size: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts Background -->
+  <div class="hearts-bg" id="hearts"></div>
+
+  <div class="card">
+    <img src="a6.jpeg" class="qr-img" width="200" height="200" />
+    <div class="title">Scan Me With Love ❤️</div>
+    <div class="flowers">🌸🌺💮🌼🌸</div>
+  </div>
+
+  <script>
+    const hearts = document.getElementById("hearts");
+
+    for (let i = 0; i < 25; i++) {
+      let h = document.createElement("span");
+      h.innerHTML = "❤";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.top = Math.random() * 100 + "vh";
+      h.style.fontSize = 15 + Math.random() * 25 + "px";
+      h.style.animationDuration = 4 + Math.random() * 4 + "s";
+      hearts.appendChild(h);
+    }
+  </script>
+
+</body>
+</html>
